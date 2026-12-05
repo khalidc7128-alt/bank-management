@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon Bank Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Horizon Bank Management System</h1>
+    <p>Secure & Simple Banking Portal</p>
+  </header>
+
+  <main class="container">
+    <!-- 1. Create Bank Account -->
+    <section class="card">
+      <h2>Create Bank Account</h2>
+      <form id="createForm">
+        <input type="text" id="accName" placeholder="Account Holder Name" required />
+        <input type="number" id="accNumber" placeholder="Account Number (e.g. 1001)" required />
+        <input type="number" id="initialDeposit" placeholder="Initial Deposit (₹)" min="0" required />
+        <button type="submit">Create Account</button>
+      </form>
+    </section>
+
+    <!-- 2. Find Account & Check Balance -->
+    <section class="card">
+      <h2>Find Account / Check Balance</h2>
+      <form id="findForm">
+        <input type="number" id="searchAccNo" placeholder="Enter Account Number" required />
+        <button type="submit">Search</button>
+      </form>
+      <div id="accountDetails" class="result-box"></div>
+    </section>
+
+    <!-- 3. Deposit & Withdraw Money -->
+    <section class="card">
+      <h2>Deposit / Withdraw Money</h2>
+      <form id="txnForm">
+        <input type="number" id="txnAccNo" placeholder="Account Number" required />
+        <input type="number" id="txnAmount" placeholder="Amount (₹)" min="1" required />
+        <div class="btn-group">
+          <button type="button" onclick="handleTransaction('deposit')" class="btn-deposit">Deposit</button>
+          <button type="button" onclick="handleTransaction('withdraw')" class="btn-withdraw">Withdraw</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. Transaction History -->
+    <section class="card full-width">
+      <h2>Transaction History</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Account No</th>
+            <th>Type</th>
+            <th>Amount (₹)</th>
+            <th>Updated Balance (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
